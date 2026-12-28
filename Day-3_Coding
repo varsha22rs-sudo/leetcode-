@@ -1,0 +1,223 @@
+Question - 1, Longest Consecutive Elements
+Brute Force Approach
+time - O(n^3)
+space - O(1)
+code:- 
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int longest = 0;
+        int n = nums.length;
+        for(int i = 0; i < n; i++){
+            int current = nums[i];
+            int length = 1;
+
+            while(true) {
+                boolean found = false;
+                for(int j = 0; j < n; j++) {
+                    if(nums[j] == current + 1){
+                        found = true;
+                        break;
+                    }
+                }
+                if(found){
+                    current++;
+                    length++;
+                }else {
+                    break;
+                }
+            }
+            longest = Math.max(longest, length);
+        }
+        return longest;
+    }
+}
+
+Better
+Sorting 
+time - O(nlogn)
+space - O(1)
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n = nums.length;
+        Arrays.sort(nums);
+        int length = 1;
+        int longest = 1;
+        for(int i = 1; i < n; i++) {
+            if(nums[i] == nums[i - 1]){
+                continue;
+            }
+            if(nums[i] == nums[i - 1] + 1){
+                length++;
+            }else {
+                length = 1;
+            }
+            longest = Math.max(longest, length);
+        }
+        return longest;
+    }
+}
+
+Optimal 
+Using Set
+time - O(n)
+space - O(1)
+code:-
+
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n = nums.length;
+        Set<Integer> set = new HashSet<>();
+        int longest = 0;
+        for (int i = 0; i < n; i++) {
+            set.add(nums[i]);
+        }
+        for (int current : set) {
+            if (!set.contains(current - 1)) {
+                int correctNumber = current;
+                int length = 1;
+
+                while (set.contains(correctNumber + 1)) {
+                    correctNumber = correctNumber + 1;
+                    length++;
+
+                }
+                longest = Math.max(longest, length);
+            }
+        }
+        return longest;
+    }
+}
+
+
+
+Question - 2, Trapping Rain Water
+LeetCode - 42
+Using Prefix/Suffix 
+time - O(n)
+space - O(1)
+code:-
+class Solution {
+    public int trap(int[] height) {
+        int n = height.length;
+        int[] prefix = new int[n];
+        int[] suffix = new int[n];
+
+        prefix[0] = height[0];
+
+        for (int i = 1; i < n; i++) {
+            prefix[i] = Math.max(height[i], prefix[i - 1]);
+        }
+        suffix[n - 1] = height[n - 1];
+
+        for (int i = n - 2; i >= 0; i--) {
+            suffix[i] = Math.max(height[i], suffix[i + 1]);
+        }
+        int waterlogged = 0;
+        for (int i = 0; i < n; i++) {
+            waterlogged += Math.min(prefix[i], suffix[i]) - height[i];
+        }
+        return waterlogged;
+    }
+}
+
+STRINGS 
+Question - 3, Valid Anagram 
+LeetCode 242 
+Using sorting 
+time - O(nlogn)
+space - O(n)
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        char[] arr1 = s.toCharArray();
+        char[] arr2 = t.toCharArray();
+
+        Arrays.sort(arr1);
+        Arrays.sort(arr2);
+
+        if(Arrays.equals(arr1, arr2)){
+            return true;
+        }
+        return false;
+    }
+}
+
+
+Optimal 
+Using Freq Array
+time - O(n)
+space - O(1)
+code:-
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        int[] freq = new int[26];
+        if(s.length() != t.length()){
+            return false;
+        }
+        for(int i = 0; i < s.length(); i++){
+            freq[s.charAt(i) - 'a']++;
+            freq[t.charAt(i) - 'a']--;
+        }
+        for(int i = 0; i < freq.length; i++){
+            if(freq[i] != 0){
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+
+Question - 4, Rotate String 
+LeetCode - 796 
+Brute Force 
+time - O(n^2)
+space - O(n)
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        for(int i = 0; i < s.length(); i++){
+            String rotated = s.substring(i) + s.substring(0, i);
+            if(rotated.equals(goal)){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+
+Optimal Approach
+time - O(n^2)
+space - O(n)
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        if(s.length() != goal.length()){
+            return false;
+        }
+
+        String doubleS = s + s;
+        return doubleS.contains(goal);
+
+    }
+}
+
+
+Question - 5, Is Subsequence 
+ Leetcode - 392 
+Optimal Approach
+time - O(n)
+space - O(1)
+class Solution {
+    public boolean isSubsequence(String s, String t) {
+        int first = 0;
+        int second = 0;
+
+        while (first < s.length() && second < t.length()) {
+            if (s.charAt(first) == t.charAt(second)) {
+                first++;
+            }
+            second++;
+        }
+        return first == s.length();
+    }
+}
+
